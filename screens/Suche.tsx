@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Image, ImageBackground, ScrollView, useWindowDimensions } from 'react-native';
+import { View, Text, ImageBackground, ScrollView, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import tw from 'twrnc';
 import { useSelector } from 'react-redux';
@@ -28,28 +28,25 @@ function Suche({ navigation }) {
   return (
     <View style={[tw`w-full h-full`, isWide && tw`py-5 pr-5`, dark ? tw`bg-black` : tw`bg-white`]}>
     <View style={[tw`w-full h-full overflow-hidden relative bg-white`, isWide && tw`rounded-2xl`]}>
-      {isWide ? (
-        <Image
-          source={require('../assets/backgrounds/startseite_xl.jpg')}
-          style={[tw`absolute right-0 bottom-0`, { width: castleWidth, height: castleHeight }]}
-          resizeMode="contain"
-        />
-      ) : (
-        <ImageBackground
-          source={require('../assets/backgrounds/startseite.jpg')}
-          style={tw`absolute inset-0 w-full h-full`}
-          resizeMode="cover"
-        />
-      )}
+      <ImageBackground
+        source={isWide ? require('../assets/backgrounds/startseite_xl.jpg') : require('../assets/backgrounds/startseite.jpg')}
+        style={tw`absolute inset-0 w-full h-full`}
+        resizeMode="cover"
+      />
       {dark ? (
         <LinearGradient
           colors={['rgba(23,23,23,0.95)', 'rgba(23,23,23,0.8)']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
+          start={isWide ? { x: 0, y: 0 } : { x: 0, y: 0 }}
+          end={isWide ? { x: 1, y: 0 } : { x: 0, y: 1 }}
           style={tw`absolute inset-0`}
         />
       ) : (
-        <View style={tw`absolute inset-0 bg-neutral-100/55`} />
+        <LinearGradient
+          colors={['rgba(241, 241, 241, 0.5)', 'rgba(226, 226, 226, 0.5)']}
+          start={isWide ? { x: 0, y: 0 } : { x: 0, y: 1 }}
+          end={isWide ? { x: 1, y: 0 } : { x: 0, y: 0 }}
+          style={tw`absolute inset-0`}
+        />
       )}
       <ScrollView
         style={tw`w-full h-full`}

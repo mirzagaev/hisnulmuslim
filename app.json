@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hisnul Muslim",
     "slug": "hisnulmuslim",
-    "version": "1.2.0",
+    "version": "1.2.4",
     "orientation": "default",
     "icon": "./assets/images/icon-2026.png",
     "userInterfaceStyle": "light",
@@ -13,7 +13,12 @@
       "supportsTablet": true,
       "bundleIdentifier": "de.webza.hisnulmuslim",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "de_DE",
+        "CFBundleLocalizations": [
+          "de",
+          "ar"
+        ]
       }
     },
     "android": {

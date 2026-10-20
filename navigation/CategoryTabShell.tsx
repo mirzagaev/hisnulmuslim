@@ -49,14 +49,14 @@ function ShellTabBar({ state, layout, rootNavigation }) {
 }
 
 interface CategoryTabShellProps {
-  // Name des eigentlichen Inhalts-Tabs (z. B. "home", "Favoriten", "Suche", "Transkript", "Info").
+  // Name des eigentlichen Inhalts-Tabs (z. B. "home", "Suche", "Transkript", "Info").
   contentName: string;
   content: React.ComponentType<any>;
   // Navigation des umgebenden Drawer-Screens, um bei Kategorie-Auswahl dorthin zu springen.
   navigation: any;
 }
 
-// Bettet einen beliebigen Screen (Startseite, Favoriten, Suche, Transkript, Info, …) in
+// Bettet einen beliebigen Screen (Startseite, Suche, Transkript, Info, …) in
 // denselben Tab-Navigator-Mechanismus ein, den auch die Kategorien-Ansicht verwendet. So
 // übernimmt react-navigation automatisch die passende Ausrichtung der Leiste – unten auf dem
 // Handy, als Sidebar links ab Tablet-Breite (siehe tabBarPosition) – statt sie händisch

@@ -43,7 +43,7 @@ function Kategorie({navigation}) {
   const list = (
     <ScrollView
       style={tw`flex-1`}
-      contentContainerStyle={isWide ? tw`px-5 gap-5` : tw`p-5 gap-5`}
+      contentContainerStyle={isWide ? tw`px-5 gap-5 mt-5` : tw`p-5 gap-5`}
     >
       {visibleKapiteln.map((kapitel) =>
         <View key={kapitel.id} style={tw`gap-5`}>

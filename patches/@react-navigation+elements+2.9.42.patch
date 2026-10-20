@@ -1,0 +1,102 @@
+diff --git a/node_modules/@react-navigation/elements/lib/module/Header/HeaderSearchBar.js b/node_modules/@react-navigation/elements/lib/module/Header/HeaderSearchBar.js
+index c60c74f..f921f73 100644
+--- a/node_modules/@react-navigation/elements/lib/module/Header/HeaderSearchBar.js
++++ b/node_modules/@react-navigation/elements/lib/module/Header/HeaderSearchBar.js
+@@ -133,10 +133,14 @@ function HeaderSearchBarInternal({
+     }, style],
+     children: [/*#__PURE__*/_jsxs(View, {
+       style: styles.searchbarContainer,
+-      children: [/*#__PURE__*/_jsx(HeaderIcon, {
+-        source: searchIcon,
+-        tintColor: textColor,
+-        style: styles.inputSearchIcon
++      children: [/*#__PURE__*/_jsx(View, {
++        pointerEvents: "none",
++        style: styles.inputSearchIconContainer,
++        children: /*#__PURE__*/_jsx(HeaderIcon, {
++          source: searchIcon,
++          tintColor: textColor,
++          style: styles.inputSearchIcon
++        })
+       }), /*#__PURE__*/_jsx(TextInput, {
+         ...rest,
+         ref: inputRef,
+@@ -205,17 +209,27 @@ const styles = StyleSheet.create({
+     flexDirection: 'row',
+     alignItems: 'stretch'
+   },
+-  inputSearchIcon: {
++  // Patched: vertically center the icon within the text field (iOS). The
++  // container spans the same vertical area as the TextInput (see its margins).
++  inputSearchIconContainer: {
+     position: 'absolute',
+-    opacity: 0.5,
+     left: Platform.select({
+       ios: 16,
+       default: 4
+     }),
+-    top: Platform.select({
+-      ios: -1,
+-      default: 17
+-    }),
++    ...Platform.select({
++      ios: {
++        top: -1,
++        bottom: 4,
++        justifyContent: 'center'
++      },
++      default: {
++        top: 17
++      }
++    })
++  },
++  inputSearchIcon: {
++    opacity: 0.5,
+     ...Platform.select({
+       ios: {
+         height: 18,
+diff --git a/node_modules/@react-navigation/elements/src/Header/HeaderSearchBar.tsx b/node_modules/@react-navigation/elements/src/Header/HeaderSearchBar.tsx
+index 9310f86..81255e0 100644
+--- a/node_modules/@react-navigation/elements/src/Header/HeaderSearchBar.tsx
++++ b/node_modules/@react-navigation/elements/src/Header/HeaderSearchBar.tsx
+@@ -163,11 +163,13 @@ function HeaderSearchBarInternal(
+       style={[styles.container, { opacity: visibleAnim }, style]}
+     >
+       <View style={styles.searchbarContainer}>
+-        <HeaderIcon
+-          source={searchIcon}
+-          tintColor={textColor}
+-          style={styles.inputSearchIcon}
+-        />
++        <View pointerEvents="none" style={styles.inputSearchIconContainer}>
++          <HeaderIcon
++            source={searchIcon}
++            tintColor={textColor}
++            style={styles.inputSearchIcon}
++          />
++        </View>
+         <TextInput
+           {...rest}
+           ref={inputRef}
+@@ -254,11 +256,18 @@ const styles = StyleSheet.create({
+     flexDirection: 'row',
+     alignItems: 'stretch',
+   },
+-  inputSearchIcon: {
++  // Patched: vertically center the icon within the text field (iOS). The
++  // container spans the same vertical area as the TextInput (see its margins).
++  inputSearchIconContainer: {
+     position: 'absolute',
+-    opacity: 0.5,
+     left: Platform.select({ ios: 16, default: 4 }),
+-    top: Platform.select({ ios: -1, default: 17 }),
++    ...Platform.select({
++      ios: { top: -1, bottom: 4, justifyContent: 'center' },
++      default: { top: 17 },
++    }),
++  },
++  inputSearchIcon: {
++    opacity: 0.5,
+     ...Platform.select({
+       ios: {
+         height: 18,

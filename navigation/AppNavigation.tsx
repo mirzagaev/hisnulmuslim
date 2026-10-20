@@ -1,4 +1,4 @@
-import React, { useState, useLayoutEffect } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterKapiteln, clearFilteredKapiteln } from '../redux/slices/kapitelSlice';
 import { RootState } from '../redux/store';
@@ -70,7 +70,18 @@ function DrawerNavigator() {
     const Drawer = createDrawerNavigator();
     const dispatch = useDispatch(); // Redux-Dispatch
     const duas = useSelector((state: RootState) => state.duas.duas);
-    const [search, setSearch] = useState('');
+    // Aktueller Text der Suchleiste. Bewusst kein State: ein Re-Render pro Tastendruck
+    // würde die Header-Optionen (und damit die Sucheingabe) bei jedem Buchstaben neu setzen.
+    const searchRef = useRef('');
+    // Anfangstext der Suchleiste, falls sie neu gemountet wird (z. B. nach Zurückkommen
+    // von einem Bittgebet). Wird nur beim Schließen der Leiste aktualisiert, nicht beim Tippen.
+    const [searchBarDefault, setSearchBarDefault] = useState('');
+
+    const resetSearch = () => {
+        searchRef.current = '';
+        setSearchBarDefault('');
+        dispatch(clearFilteredKapiteln());
+    };
     const colorScheme = useColorScheme() ?? 'light'; // <- global Dark/Light, system-gesteuert
 
     // Impressum & Datenschutz werden aus der scrollbaren Liste ausgeblendet
@@ -126,16 +137,13 @@ function DrawerNavigator() {
         >
             <Drawer.Screen
                 name="Kategorien"
-                children={(props) =>
-                    search
-                        ? <CategoryTabShell contentName="Suche" content={Suche} navigation={props.navigation} />
-                        : <Kategorien {...props} />
-                }
+                // Immer derselbe Komponentenbaum – Startseite/Suche wird innerhalb von
+                // Kategorien umgeschaltet (siehe dort), damit beim Tippen nichts neu gemountet wird.
+                component={Kategorien}
                 listeners={({ navigation }) => ({
                     drawerItemPress: (e) => {
                         e.preventDefault();
-                        setSearch('');
-                        dispatch(clearFilteredKapiteln());
+                        resetSearch();
                         navigation.navigate('Kategorien', { screen: 'home' });
                         navigation.dispatch(DrawerActions.closeDrawer());
                     },
@@ -149,7 +157,8 @@ function DrawerNavigator() {
                                 // Greift, sobald die Suchleiste neu gemountet wird (z. B. nach
                                 // Zurückkommen von einem Bittgebet), damit man dort weitermachen
                                 // kann, ohne den Suchbegriff erneut einzutippen.
-                                ...({ defaultValue: search } as object),
+                                ...({ defaultValue: searchBarDefault } as object),
+                                onClose: () => setSearchBarDefault(searchRef.current),
                                 onChangeText: (event) => {
                                     const searchTerm = event.nativeEvent.text;
                                     // Beim Navigieren zu einem anderen Screen (z. B. Bittgebete)
@@ -158,7 +167,7 @@ function DrawerNavigator() {
                                     if (searchTerm === '' && !navigation.isFocused()) {
                                         return;
                                     }
-                                    setSearch(searchTerm);
+                                    searchRef.current = searchTerm;
                                     if (searchTerm.length >= 2) {
                                         dispatch(filterKapiteln({ searchTerm, duas })); // Redux-Store filtern
                                     } else {
@@ -167,7 +176,7 @@ function DrawerNavigator() {
                                 },
                             },
                         });
-                    }, [navigation, duas, search]);
+                    }, [navigation, duas, searchBarDefault]);
 
                     return {
                         drawerIcon: ({ focused }) =>
@@ -186,8 +195,7 @@ function DrawerNavigator() {
                             <HeaderBrand
                                 href="/"
                                 onPress={() => {
-                                    setSearch('');
-                                    dispatch(clearFilteredKapiteln());
+                                    resetSearch();
                                     navigation.navigate('Kategorien', { screen: 'home' });
                                 }}
                             />
@@ -221,8 +229,7 @@ function DrawerNavigator() {
                         <HeaderBrand
                             href="/"
                             onPress={() => {
-                                setSearch('');
-                                dispatch(clearFilteredKapiteln());
+                                resetSearch();
                                 navigation.navigate('Kategorien', { screen: 'home' });
                             }}
                         />
