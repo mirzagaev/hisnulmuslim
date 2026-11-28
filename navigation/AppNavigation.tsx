@@ -15,10 +15,10 @@ import Bittgebete from '../screens/Bittgebete';
 import Transkript from '../screens/Transkript';
 import NotFound from '../screens/NotFound';
 import Suche from '../screens/Suche';
-import { useColorScheme } from 'react-native';
 import HeaderBrand from '../components/HeaderBrand';
 import VectorIcon from '../components/icons/VectorIcon';
-import { ThemeContext } from '../theme/ThemeContext';
+import ThemeToggle from '../components/ThemeToggle';
+import { ThemeContext, useAppTheme, useResolvedColorScheme } from '../theme/ThemeContext';
 import { CATEGORY_SLUGS } from '../interfaces/KapitelSchema';
 import tw from 'twrnc';
 
@@ -82,7 +82,7 @@ function DrawerNavigator() {
         setSearchBarDefault('');
         dispatch(clearFilteredKapiteln());
     };
-    const colorScheme = useColorScheme() ?? 'light'; // <- global Dark/Light, system-gesteuert
+    const colorScheme = useAppTheme(); // <- Nutzereinstellung (System / Hell / Dunkel), siehe ThemeToggle
 
     // Impressum & Datenschutz werden aus der scrollbaren Liste ausgeblendet
     // (siehe drawerItemStyle: { display: 'none' } weiter unten) und stattdessen
@@ -94,7 +94,7 @@ function DrawerNavigator() {
             </DrawerContentScrollView>
             <View
                 style={[
-                    tw`border-t px-2`,
+                    tw`border-t border-b px-2 mb-2`,
                     colorScheme === "dark"
                         ? tw`border-neutral-800 bg-neutral-900`
                         : tw`border-gray-100 bg-white`,
@@ -110,6 +110,9 @@ function DrawerNavigator() {
                     labelStyle={colorScheme === "dark" ? tw`text-gray-100` : tw`text-gray-900`}
                     onPress={() => props.navigation.navigate('Datenschutz')}
                 />
+            </View>
+            <View style={tw`px-6 pt-2 pb-4`}>
+                <ThemeToggle />
             </View>
         </View>
     );
@@ -275,7 +278,7 @@ function DrawerNavigator() {
 
 const AppNavigation = () => {
     const RootStack = createNativeStackNavigator();
-    const colorScheme = useColorScheme() ?? 'light'; // <- global Dark/Light, system-gesteuert
+    const colorScheme = useResolvedColorScheme(); // <- Nutzereinstellung (System / Hell / Dunkel)
 
     return (
         <ThemeContext.Provider value={colorScheme}>

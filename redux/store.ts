@@ -3,6 +3,7 @@ import duaReducer from './slices/duaSlice';
 import kapitelSlice from './slices/kapitelSlice';
 import favoriteReducer from './slices/favoriteSlice';
 import themaReducer  from './slices/themaSlice';
+import settingsReducer from './slices/settingsSlice';
 import { persistStore, persistReducer } from 'redux-persist';
 import { combineReducers } from 'redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -11,7 +12,7 @@ import { FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['favorites'], // Specify which reducers to persist
+  whitelist: ['favorites', 'settings'], // Specify which reducers to persist
 };
 
 const rootReducer = combineReducers({
@@ -19,6 +20,7 @@ const rootReducer = combineReducers({
   duas: duaReducer,
   themen: themaReducer,
   favorites: favoriteReducer,
+  settings: settingsReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
