@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hisnul Muslim",
     "slug": "hisnulmuslim",
-    "version": "1.2.5",
+    "version": "1.2.7",
     "orientation": "default",
     "icon": "./assets/images/icon-2026.png",
     "userInterfaceStyle": "light",
@@ -37,9 +37,8 @@
         "expo-build-properties",
         {
           "android": {
-            "compileSdkVersion": 36,
-            "targetSdkVersion": 36,
-            "buildToolsVersion": "36.0.0"
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36
           },
           "ios": {
             "deploymentTarget": "16.4"

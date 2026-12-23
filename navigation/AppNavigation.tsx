@@ -111,7 +111,7 @@ function DrawerNavigator() {
                     onPress={() => props.navigation.navigate('Datenschutz')}
                 />
             </View>
-            <View style={tw`px-6 pt-2 pb-4`}>
+            <View style={tw`px-6 pt-2 pb-6`}>
                 <ThemeToggle />
             </View>
         </View>

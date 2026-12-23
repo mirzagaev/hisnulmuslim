@@ -1,46 +1,81 @@
-# Node modules
+# --- Abhängigkeiten ---
 node_modules/
 
-# Expo local folders
+# --- Expo ---
 .expo/
 .expo-shared/
-
-# Build outputs
+expo-env.d.ts
+web-build/
 dist/
 build/
 
-# iOS / Android native builds
+# --- Native Ordner (werden von expo prebuild / EAS generiert) ---
 ios/
 android/
+.kotlin/
 
-# macOS system files
-.DS_Store
+# --- Build-Ergebnisse ---
+*.apk
+*.aab
+*.ipa
+*.app
+*.dSYM.zip
+output.zip
 
-# Windows system files
-Thumbs.db
+# --- Zugangsdaten / Signierung (NIEMALS committen) ---
+credentials.json
+credentials/
+*.jks
+*.keystore
+!debug.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+**/api-project-*.json
+service-account*.json
 
-# Logs
+# --- Umgebungsvariablen ---
+.env
+.env*.local
+.env.*
+
+# --- Metro / Caches ---
+.metro-cache/
+.metro-health-check*
+.cache/
+*.tsbuildinfo
+
+# --- Tests / Playwright ---
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+
+# --- Logs ---
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Environment variables
-.env
-.env.*.local
-
-# Metro bundler cache
-.metro-cache/
-
-# VSCode settings
+# --- Editor / IDE ---
 .vscode/
+.idea/
+*.swp
+*.swo
 
-# Temporary files
+# --- Betriebssystem ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Temporäre Dateien ---
 *.tmp
 *.temp
-*.swp
 
-# Package manager lock files (optional – falls nicht versioniert werden soll)
-# package-lock.json
-# yarn.lock
-# pnpm-lock.yaml
+# --- Lokale Claude-Einstellungen ---
+.claude/settings.local.json
